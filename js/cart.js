@@ -3,9 +3,23 @@
 const CART_KEY = 'hiho_cart';
 
 // Khởi tạo giỏ hàng nếu chưa có
+const CART_FIELDS = ['id', 'uid', 'ten_khoa_hoc', 'anh_bia', 'gia_cu', 'gia_moi',
+    'giang_vien', 'so_bai_giang', 'danh_muc_chinh', 'danh_muc_con'];
+function sanitizeCartItem(course) {
+    const item = {};
+    CART_FIELDS.forEach(k => { if (course && course[k] !== undefined) item[k] = course[k]; });
+    return item;
+}
+function cartItemKey(item) {
+    return item.uid || (String(item.id || '') + '|' + String(item.ten_khoa_hoc || ''));
+}
 function getCart() {
     const cart = localStorage.getItem(CART_KEY);
-    return cart ? JSON.parse(cart) : [];
+    if (!cart) return [];
+    try {
+        // Lọc bỏ mọi trường thừa (kể cả link Drive từ giỏ cũ) khi đọc lại.
+        return JSON.parse(cart).map(sanitizeCartItem);
+    } catch (e) { return []; }
 }
 
 function saveCart(cart) {
@@ -33,10 +47,11 @@ function formatNumberToPrice(num) {
 function addToCart(course) {
     const cart = getCart();
     // Dùng ten_khoa_hoc làm ID vì dữ liệu sheet không chắc có ID
-    const exists = cart.find(item => item.ten_khoa_hoc === course.ten_khoa_hoc);
-    
+    const clean = sanitizeCartItem(course);
+    const exists = cart.find(item => cartItemKey(item) === cartItemKey(clean));
+
     if (!exists) {
-        cart.push(course);
+        cart.push(clean);
         saveCart(cart);
         openCartModal();
     } else {

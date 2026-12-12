@@ -138,25 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update every second
     setInterval(updateTimer, 1000);
 
-    // 3. Fetch Dynamic Courses from SheetDB
+    // 3. Catalog tĩnh allowlist (data/courses.json) — không chứa link Drive,
+    // không gọi API bảng tính công khai. Cập nhật bằng tools/sync_catalog.py.
     const courseList = document.getElementById('courseList');
     const courseLoading = document.getElementById('courseLoading');
-    const _0x1a2b = ['aHR0cHM6Ly9zaGVldGRiLmlvL2FwaS92MS9mY2RybjM1d3IyeWxh']; const SHEETDB_API = atob(_0x1a2b[0]); // <-- THAY LINK SHEETDB VÀO ĐÂY
+    const CATALOG_URL = 'data/courses.json?v=20261212';
 
     if (true) {
-        // Check if the API link is still the placeholder or invalid
-        if (SHEETDB_API.includes('[DÁN_LINK') || !SHEETDB_API.startsWith('http')) {
-            console.warn('HihoEdu: Chưa cập nhật link API SheetDB.');
-            if (courseLoading) {
-                courseLoading.innerHTML = `
-                    <i class="fa-solid fa-triangle-exclamation text-5xl text-yellow-500 mb-4"></i>
-                    <p class="text-yellow-600 font-medium text-center text-lg">
-                        Lỗi: Chưa điền Link API.<br>
-                        Vui lòng mở file <b>js/main.js</b> (dòng 88) và thay thế biến <b>SHEETDB_API</b> bằng link SheetDB thật của bạn!
-                    </p>`;
-            }
-            return; // Dừng thực thi fetch
-        }
 
         let allCourses = []; // Biến lưu toàn bộ khóa học để lọc
         let filteredCourses = []; // Danh sách khóa học đang hiển thị
@@ -283,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return `
                 <div class="${revealClasses} bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 group flex flex-col h-full" data-delay="${delay}">
-                    <a href="chi-tiet.html?id=${course.id}" class="block relative overflow-hidden aspect-video bg-gray-200">
+                    <a href="chi-tiet.html?id=${course.id}&uid=${encodeURIComponent(course.uid || '')}" class="block relative overflow-hidden aspect-video bg-gray-200">
                         <img src="${(course.anh_bia || '').trim()}" alt="${course.ten_khoa_hoc}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <!-- Badges -->
                         <div class="absolute top-2 left-2 flex items-start gap-2 flex-wrap max-w-[90%] z-20">
@@ -291,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </a>
                     <div class="p-5 flex flex-col flex-grow">
-                        <a href="chi-tiet.html?id=${course.id}" class="block">
+                        <a href="chi-tiet.html?id=${course.id}&uid=${encodeURIComponent(course.uid || '')}" class="block">
                             <h3 class="font-bold text-lg text-gray-900 mb-2 line-clamp-2 group-hover:text-cta transition">${course.ten_khoa_hoc}</h3>
                         </a>
                         
@@ -395,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Fetch API with SessionStorage Cache
-        const CACHE_KEY = 'hihoedu_courses_cache';
+        const CACHE_KEY = 'hihoedu_courses_cache_v2';
         const CACHE_TTL = 3600000; // 1 hour
 
         const loadCourses = () => {
@@ -413,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.warn('SessionStorage not available or parse error', e);
             }
 
-            fetch(SHEETDB_API)
+            fetch(CATALOG_URL)
                 .then(response => response.json())
                 .then(data => {
                     try {
@@ -541,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const originalPriceStr = course.gia_cu || '0đ';
                         const currentPriceStr = course.gia_moi || '0đ';
                         
-                        html += '<a href="chi-tiet.html?id=' + encodeURIComponent(course.id) + '" class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-xl transition cursor-pointer group">' +
+                        html += '<a href="chi-tiet.html?id=' + encodeURIComponent(course.id) + '&uid=' + encodeURIComponent(course.uid || '') + '" class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-xl transition cursor-pointer group">' +
                                 '<img src="' + coverImg + '" alt="Course" class="w-16 h-12 object-cover rounded-md shadow-sm">' +
                                 '<div class="flex-1">' +
                                     '<h4 class="text-sm font-bold text-gray-800 line-clamp-1 group-hover:text-blue-600 transition">' + course.ten_khoa_hoc + '</h4>' +
