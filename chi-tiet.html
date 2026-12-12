@@ -430,7 +430,7 @@
                                 <i class="fa-solid fa-cart-shopping"></i> THÊM VÀO GIỎ HÀNG
                             </button>
                             <a id="btnAccessCourse" href="#" target="_blank" class="flex-1 flex justify-center items-center gap-2 py-3.5 px-6 bg-primary text-white font-extrabold text-lg rounded-xl shadow-lg hover:bg-slate-800 hover:shadow-primary/30 transform hover:-translate-y-1 transition duration-300">
-                                <i class="fa-solid fa-play"></i> TRUY CẬP KHÓA HỌC
+                                <i class="fa-solid fa-play"></i> ĐÃ MUA? NHẬN LINK QUA ZALO
                             </a>
                         </div>
                     </div>
@@ -733,18 +733,20 @@
             const courseId = urlParams.get('id');
             const loadingEl = document.getElementById('detailLoading');
             const contentEl = document.getElementById('courseDetailContent');
-            const SHEETDB_API = 'https://sheetdb.io/api/v1/fcdrn35wr2yla';
+            const CATALOG_URL = 'data/courses.json?v=20261212';
 
             if (!courseId) {
                 loadingEl.innerHTML = '<i class="fa-solid fa-circle-xmark text-5xl text-red-500 mb-4"></i><p class="text-red-500 font-bold text-xl">Không tìm thấy mã khóa học!</p>';
                 return;
             }
 
-            fetch(SHEETDB_API)
+            fetch(CATALOG_URL)
                 .then(res => res.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const course = data.find(c => String(c.id) === String(courseId));
+                        const courseUid = urlParams.get('uid');
+                        const course = (courseUid && data.find(c => c.uid === courseUid))
+                            || data.find(c => String(c.id) === String(courseId));
                         
                         if (course) {
                             // Cập nhật Hero Info
@@ -774,16 +776,9 @@
                                 btnAddToCart.addEventListener('click', () => addToCart(course));
                             }
                             if(btnAccessCourse) {
-                                const driveLink = course["link_drive\r\n1"] || course.link_drive || course.Drive_Folder_ID || course["link_drive\n1"];
-                                if (driveLink && driveLink.trim() !== '') {
-                                    btnAccessCourse.href = driveLink.trim();
-                                } else {
-                                    btnAccessCourse.href = "#";
-                                    btnAccessCourse.addEventListener('click', (e) => {
-                                        e.preventDefault();
-                                        alert("Khóa học này đang cập nhật link. Vui lòng quay lại sau.");
-                                    });
-                                }
+                                // Link khóa học chỉ giao sau thanh toán (trang hoàn tất/Zalo),
+                                // không gắn link Drive công khai ở trang chi tiết.
+                                btnAccessCourse.href = 'https://zalo.me/0925760173';
                             }
 
                             // Hàm render danh sách chuyên nghiệp với icon

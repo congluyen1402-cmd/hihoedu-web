@@ -522,6 +522,8 @@
                 
                 // Gửi dữ liệu đơn hàng lên hệ thống tự động (Google Apps Script)
                 const courseIds = cart.map(c => c.id);
+                const courseUids = cart.map(c => c.uid || '');
+                const courseNames = cart.map(c => c.ten_khoa_hoc || '');
                 
                 const btn = document.getElementById('btnSubmitOrder');
                 const originalText = btn.innerHTML;
@@ -541,6 +543,8 @@
                             email: user.email,
                             phone: user.phone,
                             courseIds: courseIds,
+                            courseUids: courseUids,
+                            courseNames: courseNames,
                             total: total
                         }
                     })

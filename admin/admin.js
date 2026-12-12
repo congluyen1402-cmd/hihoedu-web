@@ -190,8 +190,8 @@
             return newAuth;
         }
     };
-    const CATALOG_KEY = 'hiho_admin_catalog_v1';
-    const CATALOG_API = atob('aHR0cHM6Ly9zaGVldGRiLmlvL2FwaS92MS9mY2RybjM1d3IyeWxh');
+    const CATALOG_KEY = 'hiho_admin_catalog_v2';
+    const CATALOG_API = '../data/courses.json?v=20261212';
     const PALETTE = ['#f59e0b', '#8b5cf6', '#22d3ee', '#10b981', '#f43f5e', '#3b82f6', '#ec4899', '#84cc16', '#eab308', '#14b8a6', '#a855f7', '#64748b'];
     const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
     const WEEKDAYS_FULL = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
@@ -397,7 +397,7 @@
     const autoGran = (r) => { const days = (r.to - r.from) / DAY; return days <= 2 ? 'hour' : days <= 62 ? 'day' : days <= 180 ? 'week' : 'month'; };
 
     // =========================================================
-    // DỮ LIỆU: CATALOG (SheetDB) – lưu đệm 6 giờ
+    // DỮ LIỆU: CATALOG TĨNH (data/courses.json) – lưu đệm 6 giờ
     // =========================================================
     async function loadCatalog(force) {
         if (!force) {
