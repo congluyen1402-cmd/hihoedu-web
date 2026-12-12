@@ -576,6 +576,13 @@
                     if (data.status === 'success' && data.payment_status === 'Paid') {
                         // Thanh toán thành công!
                         clearInterval(pollingInterval);
+                        // Lưu quyền truy cập để nút "Xem video" ở trang chi tiết mở ngay lần sau
+                        try {
+                            const savedAccess = JSON.parse(localStorage.getItem('hiho_access_orders') || '[]');
+                            const accessList = (Array.isArray(savedAccess) ? savedAccess : []).filter(o => o.orderId !== orderId);
+                            accessList.unshift({ orderId, phone: orderData.user ? orderData.user.phone : '', items: orderData.items || [] });
+                            localStorage.setItem('hiho_access_orders', JSON.stringify(accessList.slice(0, 10)));
+                        } catch (e) {}
                         
                         // Đổi UI
                         document.getElementById('paymentPendingBox').classList.add('hidden');
