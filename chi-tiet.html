@@ -429,11 +429,35 @@
                             <button id="btnAddToCart" class="flex-1 flex justify-center items-center gap-2 py-3.5 px-6 bg-gradient-to-r from-orange-400 to-yellow-500 text-white font-extrabold text-lg rounded-xl shadow-lg hover:shadow-orange-500/30 transform hover:-translate-y-1 transition duration-300">
                                 <i class="fa-solid fa-cart-shopping"></i> THÊM VÀO GIỎ HÀNG
                             </button>
-                            <a id="btnAccessCourse" href="#" target="_blank" class="flex-1 flex justify-center items-center gap-2 py-3.5 px-6 bg-primary text-white font-extrabold text-lg rounded-xl shadow-lg hover:bg-slate-800 hover:shadow-primary/30 transform hover:-translate-y-1 transition duration-300">
-                                <i class="fa-solid fa-play"></i> ĐÃ MUA? NHẬN LINK QUA ZALO
-                            </a>
+                            <button type="button" id="btnAccessCourse" class="flex-1 flex justify-center items-center gap-2 py-3.5 px-6 bg-primary text-white font-extrabold text-base sm:text-lg rounded-xl shadow-lg hover:bg-slate-800 hover:shadow-primary/30 transform hover:-translate-y-1 transition duration-300">
+                                <i class="fa-solid fa-play"></i> XEM VIDEO / TRUY CẬP KHÓA HỌC
+                            </button>
                         </div>
                     </div>
+                </div>
+            </div>
+
+
+            <!-- Modal mở khóa học sau thanh toán -->
+            <div id="accessModal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/60 px-4" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle">
+                <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 relative max-h-[90vh] overflow-y-auto">
+                    <button type="button" id="accessModalClose" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-2xl leading-none" aria-label="Đóng">&times;</button>
+                    <h3 id="accessModalTitle" class="text-xl font-extrabold text-primary mb-2"><i class="fa-solid fa-play text-cta mr-2"></i>Xem video khóa học</h3>
+                    <p id="accessModalMsg" class="text-sm text-gray-600 mb-4">Đơn đã được xác nhận thanh toán sẽ mở video ngay tại đây, không cần chờ nhắn tin.</p>
+                    <div id="accessModalLinks" class="space-y-3 mb-4"></div>
+                    <form id="accessForm" class="space-y-3">
+                        <div>
+                            <label for="accessOrderId" class="block text-xs font-bold text-gray-500 mb-1">MÃ ĐƠN HÀNG</label>
+                            <input id="accessOrderId" type="text" autocomplete="off" placeholder="Ví dụ: SEVQR12345" class="w-full border border-gray-300 rounded-xl px-4 py-3 font-bold uppercase focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        </div>
+                        <div>
+                            <label for="accessPhone" class="block text-xs font-bold text-gray-500 mb-1">SỐ ĐIỆN THOẠI ĐẶT HÀNG</label>
+                            <input id="accessPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại bạn đã dùng khi mua" class="w-full border border-gray-300 rounded-xl px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        </div>
+                        <button type="submit" id="accessSubmitBtn" class="w-full py-3.5 bg-primary text-white font-extrabold rounded-xl shadow-lg hover:bg-slate-800 transition"><i class="fa-solid fa-play mr-2"></i>KIỂM TRA &amp; XEM VIDEO NGAY</button>
+                    </form>
+                    <button type="button" id="accessRecheckBtn" class="hidden w-full py-3.5 bg-cta text-white font-extrabold rounded-xl shadow-lg transition"><i class="fa-solid fa-rotate-right mr-2"></i>KIỂM TRA LẠI THANH TOÁN</button>
+                    <p class="text-xs text-gray-400 mt-4 text-center">Chưa mua khóa này? Thêm vào giỏ hàng và thanh toán, hệ thống xác nhận xong bạn bấm nút xem video là vào học ngay. Gặp lỗi, nhắn Zalo <a href="https://zalo.me/0925760173" target="_blank" class="text-primary font-bold">0925760173</a> để được hỗ trợ.</p>
                 </div>
             </div>
 
@@ -776,9 +800,149 @@
                                 btnAddToCart.addEventListener('click', () => addToCart(course));
                             }
                             if(btnAccessCourse) {
-                                // Link khóa học chỉ giao sau thanh toán (trang hoàn tất/Zalo),
-                                // không gắn link Drive công khai ở trang chi tiết.
-                                btnAccessCourse.href = 'https://zalo.me/0925760173';
+                                // Khôi phục trải nghiệm cũ: bấm nút là xem video ngay khi đơn
+                                // đã xác nhận thanh toán. Link khóa KHÔNG nằm trong catalog
+                                // công khai; chỉ nhận từ backend check_status sau khi Paid.
+                                const ACCESS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzEXvFJ0eJf_AbGOLvPSZy7_Ca8vboTuXqp_gQwjLCFU0X_ajCUR0YSs2v8x75KKA1ETQ/exec';
+                                const accessModal = document.getElementById('accessModal');
+                                const accessMsg = document.getElementById('accessModalMsg');
+                                const accessLinksEl = document.getElementById('accessModalLinks');
+                                const accessForm = document.getElementById('accessForm');
+                                const accessRecheckBtn = document.getElementById('accessRecheckBtn');
+                                const accessOrderInput = document.getElementById('accessOrderId');
+                                const accessPhoneInput = document.getElementById('accessPhone');
+                                let lastAccessAttempt = null;
+
+                                const parseStored = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+                                const storedOrders = () => {
+                                    const list = [];
+                                    const saved = parseStored('hiho_access_orders');
+                                    if (Array.isArray(saved)) list.push(...saved);
+                                    const latest = parseStored('hiho_latest_order');
+                                    if (latest && latest.orderId) list.push({ orderId: latest.orderId, phone: latest.user ? latest.user.phone : '', items: latest.items || [] });
+                                    return list.filter(o => o && o.orderId);
+                                };
+                                const itemMatchesCourse = (item) => !!item && (
+                                    (item.uid && course.uid && item.uid === course.uid) ||
+                                    String(item.id) === String(course.id) ||
+                                    String(item.id) === '1' // gói trọn bộ mở toàn bộ kho khóa
+                                );
+                                const orderForThisCourse = () => storedOrders().find(o => Array.isArray(o.items) && o.items.some(itemMatchesCourse));
+
+                                const showAccessModal = (msg) => {
+                                    if (msg) accessMsg.textContent = msg;
+                                    accessModal.classList.remove('hidden');
+                                    accessModal.classList.add('flex');
+                                };
+                                const hideAccessModal = () => {
+                                    accessModal.classList.add('hidden');
+                                    accessModal.classList.remove('flex');
+                                };
+                                document.getElementById('accessModalClose').addEventListener('click', hideAccessModal);
+                                accessModal.addEventListener('click', (e) => { if (e.target === accessModal) hideAccessModal(); });
+
+                                const saveAccessOrder = (orderId, phone, items) => {
+                                    try {
+                                        const saved = parseStored('hiho_access_orders');
+                                        const list = Array.isArray(saved) ? saved.filter(o => o.orderId !== orderId) : [];
+                                        list.unshift({ orderId, phone: phone || '', items: (items && items.length) ? items : [{ id: course.id, uid: course.uid, ten_khoa_hoc: course.ten_khoa_hoc }] });
+                                        localStorage.setItem('hiho_access_orders', JSON.stringify(list.slice(0, 10)));
+                                    } catch (e) { /* localStorage bị chặn: vẫn mở video bình thường */ }
+                                };
+
+                                const renderAccessLinks = (links, items) => {
+                                    accessLinksEl.innerHTML = '';
+                                    links.forEach((link, i) => {
+                                        const a = document.createElement('a');
+                                        a.href = link; a.target = '_blank'; a.rel = 'noopener';
+                                        a.className = 'block w-full py-3.5 px-6 bg-cta text-white font-extrabold rounded-xl text-center shadow-lg transition';
+                                        const name = items && items[i] && items[i].ten_khoa_hoc ? items[i].ten_khoa_hoc : ('Khóa học ' + (i + 1));
+                                        a.innerHTML = '<i class="fa-solid fa-play mr-2"></i>VÀO HỌC NGAY';
+                                        a.title = name;
+                                        accessLinksEl.appendChild(a);
+                                    });
+                                };
+
+                                const attemptAccess = (orderId, phone, hintItems) => {
+                                    lastAccessAttempt = { orderId, phone, hintItems };
+                                    accessLinksEl.innerHTML = '';
+                                    accessRecheckBtn.classList.add('hidden');
+                                    // Mở tab chờ ngay trong thao tác bấm để không bị chặn popup.
+                                    const waitingTab = window.open('about:blank', '_blank');
+                                    if (waitingTab) {
+                                        try { waitingTab.document.write('<title>Đang mở khóa học…</title><p style="font-family:sans-serif;padding:24px">Đang kiểm tra thanh toán và mở video khóa học…</p>'); } catch (e) {}
+                                    }
+                                    const params = new URLSearchParams({ action: 'check_status', orderId });
+                                    if (phone) params.set('phone', phone);
+                                    fetch(ACCESS_WEB_APP_URL + '?' + params.toString(), { method: 'GET' })
+                                        .then(res => res.json())
+                                        .then(data => {
+                                            const links = (data && Array.isArray(data.drive_links)) ? data.drive_links.filter(l => typeof l === 'string' && l.trim()) : [];
+                                            if (data && data.status === 'success' && data.payment_status === 'Paid') {
+                                                saveAccessOrder(orderId, phone, hintItems);
+                                                if (!links.length) {
+                                                    if (waitingTab) waitingTab.close();
+                                                    showAccessModal('Đơn đã thanh toán nhưng hệ thống chưa trả link khóa này. Bạn bấm kiểm tra lại sau ít phút, hoặc nhắn Zalo 0925760173 kèm mã đơn để được hỗ trợ ngay.');
+                                                    accessRecheckBtn.classList.remove('hidden');
+                                                    return;
+                                                }
+                                                let idx = -1;
+                                                if (Array.isArray(hintItems)) idx = hintItems.findIndex(itemMatchesCourse);
+                                                const chosen = (idx >= 0 && links[idx]) ? links[idx] : (links.length === 1 ? links[0] : null);
+                                                if (chosen && waitingTab) {
+                                                    waitingTab.location.href = chosen;
+                                                    hideAccessModal();
+                                                } else {
+                                                    // Popup bị chặn hoặc đơn nhiều khóa chưa rõ vị trí link: hiện nút vào học.
+                                                    if (waitingTab) waitingTab.close();
+                                                    showAccessModal('Thanh toán đã được xác nhận! Bấm nút dưới đây để vào học ngay:');
+                                                    renderAccessLinks(chosen ? [chosen] : links, hintItems);
+                                                }
+                                                return;
+                                            }
+                                            if (waitingTab) waitingTab.close();
+                                            if (data && data.payment_status === 'Not Found') {
+                                                showAccessModal('Không tìm thấy đơn hàng với mã này. Kiểm tra lại mã đơn (trong nội dung chuyển khoản / trang hoàn tất) và số điện thoại đặt hàng rồi thử lại.');
+                                            } else {
+                                                showAccessModal('Đơn hàng đang chờ xác nhận thanh toán. Nếu bạn đã chuyển khoản, chờ ít phút rồi bấm kiểm tra lại — xác nhận xong video sẽ mở ngay.');
+                                                accessRecheckBtn.classList.remove('hidden');
+                                            }
+                                        })
+                                        .catch(() => {
+                                            if (waitingTab) waitingTab.close();
+                                            showAccessModal('Chưa kết nối được hệ thống kiểm tra thanh toán. Kiểm tra mạng rồi bấm kiểm tra lại.');
+                                            accessRecheckBtn.classList.remove('hidden');
+                                        });
+                                };
+
+                                btnAccessCourse.addEventListener('click', () => {
+                                    const order = orderForThisCourse();
+                                    if (order) {
+                                        attemptAccess(order.orderId, order.phone || '', order.items || []);
+                                    } else {
+                                        const latest = storedOrders()[0];
+                                        if (latest) {
+                                            accessOrderInput.value = latest.orderId || '';
+                                            accessPhoneInput.value = latest.phone || '';
+                                        }
+                                        accessLinksEl.innerHTML = '';
+                                        accessRecheckBtn.classList.add('hidden');
+                                        showAccessModal('Bạn đã mua khóa này rồi? Nhập mã đơn và số điện thoại đặt hàng — đơn đã xác nhận thanh toán sẽ mở video ngay, không cần chờ nhắn tin.');
+                                    }
+                                });
+
+                                accessForm.addEventListener('submit', (e) => {
+                                    e.preventDefault();
+                                    const orderId = accessOrderInput.value.trim().toUpperCase();
+                                    const phone = accessPhoneInput.value.replace(/[^0-9+]/g, '');
+                                    if (!orderId) { accessMsg.textContent = 'Bạn nhập mã đơn hàng giúp mình nhé (ví dụ SEVQR12345).'; return; }
+                                    if (phone.replace(/\D/g, '').length < 9) { accessMsg.textContent = 'Bạn nhập số điện thoại đã dùng khi đặt hàng giúp mình nhé.'; return; }
+                                    attemptAccess(orderId, phone, null);
+                                });
+
+                                accessRecheckBtn.addEventListener('click', () => {
+                                    if (lastAccessAttempt) attemptAccess(lastAccessAttempt.orderId, lastAccessAttempt.phone, lastAccessAttempt.hintItems);
+                                });
                             }
 
                             // Hàm render danh sách chuyên nghiệp với icon
