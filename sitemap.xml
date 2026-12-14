@@ -8,7 +8,7 @@
     </url>
     <url>
         <loc>https://hihoedu.com/blog/</loc>
-        <lastmod>2026-12-12</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -27,6 +27,12 @@
     <url>
         <loc>https://hihoedu.com/blog/ung-dung-ai-trong-marketing/</loc>
         <lastmod>2026-12-12</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://hihoedu.com/blog/khoa-hoc-chatgpt/</loc>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
