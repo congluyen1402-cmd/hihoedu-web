@@ -6,6 +6,9 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Hoàn tất Đơn hàng - HihoEdu</title>
     
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +45,7 @@
         }
     </script>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
     <script>
         tailwind.config = {
             theme: {
@@ -71,17 +74,18 @@
         <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <a href="/" class="flex items-center">
-                    <img src="images/logo.png" alt="HihoEdu Logo" class="h-10 w-auto object-contain">
+                    <img src="images/logo-ngang.webp" alt="HihoEdu" width="480" height="134" class="h-10 w-auto object-contain">
                 </a>
                 <span class="hidden md:block text-sm text-gray-500 border-l border-gray-300 pl-3">Nền tảng học tập toàn diện</span>
             </div>
             
             <div class="flex-1 max-w-xl">
                 <div class="relative">
-                    <input type="text" placeholder="Tìm kiếm khóa học..." class="w-full pl-4 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
-                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm khóa học..." class="w-full pl-4 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition" aria-label="Tìm kiếm">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
+                    <div id="searchDropdownDesktop" class="absolute top-full left-0 mt-2 w-full bg-white rounded-2xl shadow-2xl border border-gray-100 z-[60] hidden max-h-[400px] overflow-y-auto"></div>
                 </div>
             </div>
             
@@ -444,8 +448,7 @@
                 </div>
             </div>
 
-        </div>
-    
+
             <!-- Khối Hỗ Trợ Kích Hoạt Qua Zalo -->
             <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-6">
                 <div class="shrink-0 cursor-pointer transform hover:scale-105 transition" onclick="window.openZaloModal();">
@@ -460,7 +463,7 @@
                         Sau khi chuyển khoản, bạn có thể quét mã QR Zalo trên hoặc nhấn nút để nhắn tin trực tiếp cho ban quản trị. Chúng tôi sẽ kiểm tra và cấp quyền Drive khóa học cho bạn trong vòng 3 phút!
                     </p>
                     <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
-                        <a href="https://zalo.me/0925760173" target="_blank" data-zalo-qr="true" class="px-6 py-2.5 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold text-sm rounded-xl shadow-md flex items-center gap-2 transition">
+                        <a href="https://zalo.me/0925760173" target="_blank" rel="noopener" data-zalo-qr="true" class="px-6 py-2.5 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold text-sm rounded-xl shadow-md flex items-center gap-2 transition">
                             <i class="fa-solid fa-comment-dots"></i> Nhắn Tin Zalo Ngay
                         </a>
                         <button type="button" onclick="window.openZaloModal();" class="px-4 py-2.5 bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5">
@@ -473,7 +476,7 @@
         </div>
     </main>
 
-    <script src="js/cart.js"></script>
+    <script src="js/cart.js?v=20261230"></script>
     <script>
         // Xóa giỏ hàng khi vào trang này
         localStorage.removeItem('hiho_cart');
@@ -510,7 +513,7 @@
             document.getElementById('lblTotal').textContent = totalFormatted;
             
             document.getElementById('instructionMemo').textContent = orderId;
-            document.getElementById('bankAmount').textContent = totalFormatted + ' vnđ';
+            document.getElementById('bankAmount').textContent = totalFormatted;
             document.getElementById('bankMemo').textContent = orderId;
             document.getElementById('orderSummarySubTotal').textContent = totalFormatted;
             document.getElementById('orderSummaryTotal').textContent = totalFormatted;
@@ -536,6 +539,9 @@
             qrImg.onload = () => {
                 qrLoading.style.display = 'none';
                 qrImg.classList.remove('hidden');
+            };
+            qrImg.onerror = () => {
+                qrLoading.innerHTML = '<p class="text-sm px-4">Không tải được mã QR. Bạn chuyển khoản theo thông tin bên dưới nhé.</p>';
             };
             qrImg.src = qrUrl;
             
@@ -595,7 +601,7 @@
                         if (data.drive_links && data.drive_links.length > 0) {
                             data.drive_links.forEach((link, index) => {
                                 linksContainer.innerHTML += `
-                                    <a href="${link}" target="_blank" class="block w-full py-3 px-6 bg-cta text-white font-bold rounded-xl text-center shadow-lg shadow-cta/30 hover:bg-ctaHover transition transform hover:-translate-y-1">
+                                    <a href="${link}" target="_blank" rel="noopener" class="block w-full py-3 px-6 bg-cta text-white font-bold rounded-xl text-center shadow-lg shadow-cta/30 hover:bg-ctaHover transition transform hover:-translate-y-1">
                                         <i class="fa-solid fa-play mr-2"></i> VÀO HỌC NGAY
                                     </a>
                                 `;
@@ -627,7 +633,7 @@
             copyText(memo);
         }
     </script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261230"></script>
 <script src="js/tracker.js?v=1" defer></script>
     <script src="js/zalo-widget.js"></script>
 </body>
