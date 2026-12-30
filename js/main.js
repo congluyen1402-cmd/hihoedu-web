@@ -32,111 +32,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 1.5 Mobile Drawer Logic
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
-    const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+    // 1.5 Menu di động (nút 3 gạch)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuContent = document.getElementById('mobileMenuContent');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
 
-    const toggleDrawer = (open) => {
-        if (!mobileDrawer || !mobileDrawerOverlay) return;
-        if (open) {
-            mobileDrawerOverlay.classList.remove('hidden');
-            // Timeout to allow display block to apply before transition
-            setTimeout(() => {
-                mobileDrawerOverlay.classList.remove('opacity-0');
-                mobileDrawer.classList.remove('-translate-x-full');
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        } else {
-            mobileDrawerOverlay.classList.add('opacity-0');
-            mobileDrawer.classList.add('-translate-x-full');
-            setTimeout(() => {
-                mobileDrawerOverlay.classList.add('hidden');
-            }, 300);
-            document.body.style.overflow = '';
-        }
+    const toggleMobileMenu = (open) => {
+        if (!mobileMenu || !mobileMenuContent) return;
+        mobileMenu.classList.toggle('opacity-0', !open);
+        mobileMenu.classList.toggle('pointer-events-none', !open);
+        mobileMenuContent.classList.toggle('-translate-x-full', !open);
+        document.body.style.overflow = open ? 'hidden' : '';
     };
 
-    if (mobileMenuToggle) {
-        mobileMenuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleDrawer(true);
+    if (mobileMenuBtn && mobileMenu) {
+        // Header có backdrop-filter nên phần tử "fixed" bên trong bị bó theo header;
+        // đưa menu ra body để phủ kín màn hình.
+        document.body.appendChild(mobileMenu);
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu || e.target.closest('a')) toggleMobileMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleMobileMenu(false);
         });
     }
-    if (closeMobileDrawer) {
-        closeMobileDrawer.addEventListener('click', () => toggleDrawer(false));
-    }
-    if (mobileDrawerOverlay) {
-        mobileDrawerOverlay.addEventListener('click', () => toggleDrawer(false));
-    }
-
-    // Close drawer when clicking a link inside it
-    if (mobileDrawer) {
-        const drawerLinks = mobileDrawer.querySelectorAll('a, .filter-btn');
-        drawerLinks.forEach(link => {
-            link.addEventListener('click', () => toggleDrawer(false));
-        });
-    }
-
-    // 2. Countdown Timer Logic
-    // Set timer to end 3 days from now
-    const getTargetDate = () => {
-        const target = new Date();
-        target.setDate(target.getDate() + 3);
-        target.setHours(23, 59, 59);
-        return target.getTime();
-    };
-
-        // Keep target date in localStorage so it doesn't reset on every refresh
-    let countDownDate = null;
-    try {
-        countDownDate = localStorage.getItem('hihoedu_countdown');
-        if (!countDownDate || new Date().getTime() > parseInt(countDownDate)) {
-            countDownDate = getTargetDate();
-            localStorage.setItem('hihoedu_countdown', countDownDate);
-        } else {
-            countDownDate = parseInt(countDownDate);
-        }
-    } catch (e) {
-        // Fallback if localStorage is blocked
-        console.warn('localStorage is blocked', e);
-        countDownDate = getTargetDate();
-    }
-
-    const updateTimer = () => {
-        const now = new Date().getTime();
-        const distance = countDownDate - now;
-
-        if (distance < 0) {
-                        // Reset if expired
-            try {
-                localStorage.removeItem('hihoedu_countdown');
-            } catch (e) {}
-            return;
-        }
-
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        const elDays = document.getElementById("cd-days");
-        const elHours = document.getElementById("cd-hours");
-        const elMinutes = document.getElementById("cd-minutes");
-        const elSeconds = document.getElementById("cd-seconds");
-
-        if (elDays) elDays.innerHTML = days < 10 ? "0" + days : days;
-        if (elHours) elHours.innerHTML = hours < 10 ? "0" + hours : hours;
-        if (elMinutes) elMinutes.innerHTML = minutes < 10 ? "0" + minutes : minutes;
-        if (elSeconds) elSeconds.innerHTML = seconds < 10 ? "0" + seconds : seconds;
-    };
-
-    // Initial call
-    updateTimer();
-
-    // Update every second
-    setInterval(updateTimer, 1000);
 
     // 3. Catalog tĩnh allowlist (data/courses.json) — không chứa link Drive,
     // không gọi API bảng tính công khai. Cập nhật bằng tools/sync_catalog.py.
@@ -150,6 +72,43 @@ document.addEventListener('DOMContentLoaded', () => {
         let filteredCourses = []; // Danh sách khóa học đang hiển thị
         let currentPage = 1;
         const itemsPerPage = 12;
+
+        const FALLBACK_IMG = 'images/khoa-hoc-mac-dinh.svg';
+
+        // Nhãn trên menu -> từ khóa thật trong cột danh mục của bảng dữ liệu.
+        const CATEGORY_ALIASES = {
+            'ui/ux design': ['ui/ux'],
+            'thiết kế - video': ['thiết kế', 'biên tập video', 'quay dựng video'],
+            'lập trình - cntt': ['lập trình', 'công nghệ thông tin', 'cntt', 'web development', 'phân tích dữ liệu', 'an ninh mạng'],
+            'phát triển cá nhân': ['kỹ năng mềm']
+        };
+        // Các mục là tên công cụ: bảng dữ liệu không có danh mục riêng nên tìm theo tên khóa.
+        const NAME_KEYWORDS = {
+            'photoshop': ['photoshop'],
+            'illustrator': ['illustrator'],
+            'premiere': ['premiere'],
+            'chatgpt': ['chatgpt'],
+            'midjourney': ['midjourney'],
+            'excel': ['excel'],
+            'powerpoint': ['powerpoint'],
+            'tin học văn phòng': ['excel', 'powerpoint', 'tin học văn phòng']
+        };
+        const filterByCategory = (category) => {
+            const key = category.toLowerCase();
+            const terms = CATEGORY_ALIASES[key] || [key];
+            const nameTerms = NAME_KEYWORDS[key] || [];
+            return allCourses.filter(c => {
+                const cats = ((c.danh_muc_chinh || '') + ' , ' + (c.danh_muc_con || '')).toLowerCase();
+                const name = (c.ten_khoa_hoc || '').toLowerCase();
+                return terms.some(t => cats.includes(t)) || nameTerms.some(t => name.includes(t));
+            });
+        };
+        const searchCourses = (text) => {
+            const query = text.toLowerCase().trim();
+            return allCourses.filter(c => [c.ten_khoa_hoc, c.danh_muc_chinh, c.danh_muc_con]
+                .some(v => v && v.toLowerCase().includes(query)));
+        };
+        const isAllCategory = (category) => category === 'all' || category === 'show-all';
 
         const renderPagination = () => {
             const paginationContainer = document.getElementById('paginationContainer');
@@ -271,15 +230,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return `
                 <div class="${revealClasses} bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 group flex flex-col h-full" data-delay="${delay}">
-                    <a href="chi-tiet.html?id=${course.id}&uid=${encodeURIComponent(course.uid || '')}" class="block relative overflow-hidden aspect-video bg-gray-200">
-                        <img src="${(course.anh_bia || '').trim()}" alt="${course.ten_khoa_hoc}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <a href="chi-tiet.html?id=${course.id}" class="block relative overflow-hidden aspect-video bg-gray-200">
+                        <img src="${(course.anh_bia || '').trim() || FALLBACK_IMG}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${course.ten_khoa_hoc}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <!-- Badges -->
                         <div class="absolute top-2 left-2 flex items-start gap-2 flex-wrap max-w-[90%] z-20">
                             ${eventBadgeHTML}
                         </div>
                     </a>
                     <div class="p-5 flex flex-col flex-grow">
-                        <a href="chi-tiet.html?id=${course.id}&uid=${encodeURIComponent(course.uid || '')}" class="block">
+                        <a href="chi-tiet.html?id=${course.id}" class="block">
                             <h3 class="font-bold text-lg text-gray-900 mb-2 line-clamp-2 group-hover:text-cta transition">${course.ten_khoa_hoc}</h3>
                         </a>
                         
@@ -312,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const sections = [
                 { id: 'newCoursesList', keyword: 'mới' },
                 { id: 'topCoursesList', keyword: 'top' },
-                { id: 'comboCoursesList', keyword: 'combo' },
+                { id: 'comboCoursesList', keyword: 'combo', name: /combo|trọn bộ/i },
                 { id: 'aiCoursesList', keyword: 'ai' }
             ];
 
@@ -320,7 +279,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const container = document.getElementById(sec.id);
                 if (!container) return;
 
-                const filtered = allCourses.filter(c => c.nhom_hien_thi && c.nhom_hien_thi.toLowerCase().includes(sec.keyword));
+                const filtered = allCourses.filter(c => (c.nhom_hien_thi && c.nhom_hien_thi.toLowerCase().includes(sec.keyword))
+                    || (sec.name && sec.name.test(c.ten_khoa_hoc || '')));
                 const limited = filtered.slice(0, 8); // Giới hạn 8 khóa học
                 
                 const sectionParent = container.closest('section');
@@ -331,6 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (sectionParent) sectionParent.style.display = 'block';
                 container.innerHTML = limited.map((course, index) => generateCourseHTML(course, index)).join('');
+            });
+
+            // Mũi tên "xuống dưới" phải trỏ tới khu vực kế tiếp đang hiển thị
+            const visible = sections.map(sec => document.getElementById(sec.id))
+                .map(el => el && el.closest('section'))
+                .filter(el => el && el.style.display !== 'none');
+            visible.forEach((el, i) => {
+                const arrow = el.querySelector('a.animate-bounce');
+                if (arrow) arrow.setAttribute('href', '#' + (visible[i + 1] ? visible[i + 1].id : 'courses'));
             });
         };
 
@@ -435,67 +404,70 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 renderCourses(currentPage); // Hiển thị ban đầu
                 renderPagination();
+                hideEmptyCategories();
+
+                // Mở sẵn danh mục / từ khóa khi đi từ trang khác tới (?danh-muc=..., ?q=...)
+                if (courseList) {
+                    const params = new URLSearchParams(window.location.search);
+                    if (params.get('danh-muc')) showCategory(params.get('danh-muc'));
+                    else if (params.get('q')) showSearch(params.get('q'));
+                }
             } else {
                 if (courseList) courseList.innerHTML = '<p class="col-span-1 sm:col-span-2 lg:col-span-4 text-center text-gray-500">Chưa có khóa học nào.</p>';
             }
         };
 
-        loadCourses();
+        // 4. Lọc theo danh mục / từ khóa rồi cuộn tới danh sách
+        const showResults = (courses, label) => {
+            const breadcrumbCategory = document.getElementById('breadcrumbCategory');
+            const breadcrumbContainer = document.getElementById('breadcrumbContainer');
+            if (breadcrumbContainer) breadcrumbContainer.classList.toggle('hidden', !label);
+            if (breadcrumbCategory && label) breadcrumbCategory.textContent = label;
 
-        // 4. Filtering Logic (Bắt sự kiện click menu)
+            filteredCourses = courses;
+            currentPage = 1;
+            renderCourses(currentPage);
+            renderPagination();
+
+            // Timeout nhỏ để đảm bảo render DOM xong rồi cuộn
+            const section = courseList.closest('section');
+            if (section) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        };
+        const showCategory = (category) => isAllCategory(category)
+            ? showResults([...allCourses], '')
+            : showResults(filterByCategory(category), category);
+        const showSearch = (text) => showResults(searchCourses(text), 'Tìm kiếm: ' + text);
+
         const filterBtns = document.querySelectorAll('.filter-btn');
         filterBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                if (courseList) {
-                    e.preventDefault(); // Ngăn trình duyệt nhảy lên đầu trang chỉ khi ở trang chủ
-                }
-
-                // Tắt menu trên mobile (nếu có open class)
-                const categoryMenu = document.getElementById('categoryMenu');
-                if (categoryMenu) {
-                    categoryMenu.classList.remove('dropdown-open');
-                }
-
-                // Lấy category từ data attribute
+                e.preventDefault();
                 const category = btn.getAttribute('data-category');
-
-                // Lọc và Cập nhật Breadcrumb
-                const breadcrumbCategory = document.getElementById('breadcrumbCategory');
-                const breadcrumbContainer = document.getElementById('breadcrumbContainer');
-
-                if (category === 'all' || category === 'show-all') {
-                    // Xem tất cả
-                    filteredCourses = [...allCourses];
-                    if (breadcrumbContainer) breadcrumbContainer.classList.add('hidden');
+                if (courseList) {
+                    showCategory(category);
                 } else {
-                    // Lọc theo danh mục
-                    if (breadcrumbContainer) breadcrumbContainer.classList.remove('hidden');
-                    if (breadcrumbCategory) breadcrumbCategory.textContent = category;
-
-                    // Khớp tương đối để 1 khóa học có thể thuộc nhiều danh mục (ví dụ: "Marketing, Sale")
-                    const lowerCategory = category.toLowerCase();
-                    filteredCourses = allCourses.filter(c => {
-                        const matchMain = c.danh_muc_chinh && c.danh_muc_chinh.toLowerCase().includes(lowerCategory);
-                        const matchSub = c.danh_muc_con && c.danh_muc_con.toLowerCase().includes(lowerCategory);
-                        return matchMain || matchSub;
-                    });
-                }
-
-                // Reset về trang 1
-                currentPage = 1;
-                renderCourses(currentPage);
-                renderPagination();
-
-                // Cuộn mượt mà xuống danh sách khóa học
-                const section = courseList.closest('section');
-                if (section) {
-                    // Timeout nhỏ để đảm bảo render DOM xong rồi cuộn
-                    setTimeout(() => {
-                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }, 100);
+                    // Trang khác không có danh sách khóa học: về trang chủ và mở đúng danh mục
+                    window.location.href = isAllCategory(category)
+                        ? '/#courses'
+                        : '/?danh-muc=' + encodeURIComponent(category) + '#courses';
                 }
             });
         });
+
+        // Ẩn mục chưa có khóa nào (tự hiện lại khi bảng dữ liệu có khóa)
+        const hideEmptyCategories = () => {
+            filterBtns.forEach(btn => {
+                const category = btn.getAttribute('data-category');
+                if (!category || isAllCategory(category) || filterByCategory(category).length) return;
+                (btn.closest('li') || btn).classList.add('hidden');
+                btn.classList.add('hidden');
+            });
+            document.querySelectorAll('li > div ul').forEach(sub => {
+                if ([...sub.children].every(li => li.classList.contains('hidden'))) {
+                    sub.parentElement.closest('li').classList.add('hidden');
+                }
+            });
+        };
 
                 // 5. Search Logic (Live Autocomplete)
         const setupLiveSearch = (inputId, dropdownId) => {
@@ -513,23 +485,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 // Fuzzy search filtering
-                const results = allCourses.filter(c => {
-                    const nameMatch = c.ten_khoa_hoc && c.ten_khoa_hoc.toLowerCase().includes(query);
-                    const catMainMatch = c.danh_muc_chinh && c.danh_muc_chinh.toLowerCase().includes(query);
-                    const catSubMatch = c.danh_muc_con && c.danh_muc_con.toLowerCase().includes(query);
-                    return nameMatch || catMainMatch || catSubMatch;
-                }).slice(0, 8); // Giới hạn 8 kết quả
+                const results = searchCourses(query).slice(0, 8); // Giới hạn 8 kết quả
                 
                 dropdown.innerHTML = '';
                 
                 if (results.length > 0) {
                     let html = '<div class="p-2">';
                     results.forEach(course => {
-                        const coverImg = (course.anh_bia || '').trim() || 'https://placehold.co/400x300/0f172a/ffffff?text=HihoEdu';
+                        const coverImg = (course.anh_bia || '').trim() || FALLBACK_IMG;
                         const originalPriceStr = course.gia_cu || '0đ';
                         const currentPriceStr = course.gia_moi || '0đ';
                         
-                        html += '<a href="chi-tiet.html?id=' + encodeURIComponent(course.id) + '&uid=' + encodeURIComponent(course.uid || '') + '" class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-xl transition cursor-pointer group">' +
+                        html += '<a href="chi-tiet.html?id=' + encodeURIComponent(course.id) + '" class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-xl transition cursor-pointer group">' +
                                 '<img src="' + coverImg + '" alt="Course" class="w-16 h-12 object-cover rounded-md shadow-sm">' +
                                 '<div class="flex-1">' +
                                     '<h4 class="text-sm font-bold text-gray-800 line-clamp-1 group-hover:text-blue-600 transition">' + course.ten_khoa_hoc + '</h4>' +
@@ -549,6 +516,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 dropdown.classList.remove('hidden');
             });
             
+            // Enter hoặc nút "Tìm kiếm": hiện toàn bộ kết quả
+            const submitSearch = () => {
+                const text = input.value.trim();
+                if (!text) { input.focus(); return; }
+                dropdown.classList.add('hidden');
+                if (courseList) showSearch(text);
+                else window.location.href = '/?q=' + encodeURIComponent(text) + '#courses';
+            };
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); submitSearch(); }
+            });
+            const searchBtn = input.parentElement.querySelector('button');
+            if (searchBtn) searchBtn.addEventListener('click', (e) => { e.preventDefault(); submitSearch(); });
+
             // Hide dropdown when clicking outside
             document.addEventListener('click', (e) => {
                 if (!input.contains(e.target) && !dropdown.contains(e.target)) {
@@ -566,6 +547,8 @@ document.addEventListener('DOMContentLoaded', () => {
         
         setupLiveSearch('searchInput', 'searchDropdownDesktop');
         setupLiveSearch('mobileSearchInput', 'searchDropdownMobile');
+
+        loadCourses();
     }
 
     // ==========================================

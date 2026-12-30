@@ -92,3 +92,6 @@ html {
 
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Chừa chỗ cho thanh đầu trang khi nhảy tới một mục */
+section[id], main div[id] { scroll-margin-top: 100px; }

@@ -15,6 +15,7 @@
 ## Cập nhật catalog khi sửa Google Sheet
 ```bash
 SHEETDB_API_URL=<endpoint> SHEETDB_TOKEN=<bearer-token> python3 tools/sync_catalog.py
+python3 tools/build_sitemap.py   # cập nhật URL khóa học trong sitemap.xml
 ```
 Script tự loại trường nhạy cảm, kiểm tra trùng id và chặn link Drive lọt vào
 trường công khai. Sau đó commit `data/courses.json` (tăng query `?v=` trong

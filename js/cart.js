@@ -93,7 +93,7 @@ function injectCartHTML() {
                 <h2 class="text-xl font-bold flex items-center gap-3">
                     <i class="fa-solid fa-cart-shopping text-cta"></i> Giỏ Hàng Của Bạn
                 </h2>
-                <button onclick="closeCartModal()" class="text-gray-300 hover:text-white transition p-2 bg-white/10 hover:bg-red-500 rounded-full w-8 h-8 flex items-center justify-center">
+                <button onclick="closeCartModal()" aria-label="Đóng giỏ hàng" class="text-gray-300 hover:text-white transition p-2 bg-white/10 hover:bg-red-500 rounded-full w-8 h-8 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -154,7 +154,7 @@ function renderCartUI() {
         let price = parsePriceToNumber(course.gia_moi);
         total += price;
         
-        let coverImg = course.anh_bia || 'https://placehold.co/400x300/0f172a/ffffff?text=HihoEdu';
+        let coverImg = (course.anh_bia || '').trim() || 'images/khoa-hoc-mac-dinh.svg';
         let oldPriceHtml = course.gia_cu ? `<span class="text-gray-400 line-through text-xs font-medium">${course.gia_cu}</span>` : '';
         
         html += `

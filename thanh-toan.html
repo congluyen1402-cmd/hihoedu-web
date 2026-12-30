@@ -6,6 +6,9 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Thanh Toán - HihoEdu</title>
     
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,11 +46,11 @@
             <div class="flex items-center justify-between h-20 gap-4 lg:gap-8">
                 <!-- Logo & Mobile Menu Toggle -->
                 <div class="flex items-center gap-4">
-                    <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-600 hover:text-blue-600 transition rounded-lg hover:bg-blue-50">
+                    <button id="mobileMenuBtn" aria-label="Mở menu" class="lg:hidden p-2 text-gray-600 hover:text-blue-600 transition rounded-lg hover:bg-blue-50">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                     <a href="/" class="flex items-center shrink-0">
-                        <img src="images/logo.png" alt="HihoEdu Logo" class="h-9 lg:h-11 w-auto object-contain transition-transform hover:scale-105">
+                        <img src="images/logo-ngang.webp" alt="HihoEdu" width="480" height="134" class="h-8 sm:h-9 lg:h-11 w-auto object-contain transition-transform hover:scale-105">
                     </a>
                     
                                         <!-- Categories Dropdown (Desktop) -->
@@ -63,7 +66,7 @@
                             <ul class="py-2 text-sm text-gray-700 font-medium">
                                 <!-- 1. T?t c? kho h?c -->
                                 <li>
-                                    <a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="all">
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="all">
                                         <i class="fa-solid fa-border-all w-5 text-gray-400 text-center"></i> Tất cả khóa học
                                     </a>
                                 </li>
@@ -76,13 +79,13 @@
                                     </div>
                                     <div class="absolute top-0 left-full w-60 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform translate-x-2 group-hover/sub:translate-x-0 ml-1">
                                         <ul class="py-2">
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Marketing"><i class="fa-solid fa-robot text-gray-400 w-4 text-center"></i> AI Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Content Marketing"><i class="fa-solid fa-pen-to-square text-gray-400 w-4 text-center"></i> Content Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Digital Marketing"><i class="fa-solid fa-play text-gray-400 w-4 text-center"></i> Digital Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Brand Marketing"><i class="fa-solid fa-building text-gray-400 w-4 text-center"></i> Brand Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Facebook Marketing"><i class="fa-brands fa-facebook text-gray-400 w-4 text-center"></i> Facebook Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tiktok Marketing"><i class="fa-brands fa-tiktok text-gray-400 w-4 text-center"></i> Tiktok Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Google Marketing"><i class="fa-brands fa-google text-gray-400 w-4 text-center"></i> Google Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Marketing"><i class="fa-solid fa-robot text-gray-400 w-4 text-center"></i> AI Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Content Marketing"><i class="fa-solid fa-pen-to-square text-gray-400 w-4 text-center"></i> Content Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Digital Marketing"><i class="fa-solid fa-play text-gray-400 w-4 text-center"></i> Digital Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Brand Marketing"><i class="fa-solid fa-building text-gray-400 w-4 text-center"></i> Brand Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Facebook Marketing"><i class="fa-brands fa-facebook text-gray-400 w-4 text-center"></i> Facebook Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tiktok Marketing"><i class="fa-brands fa-tiktok text-gray-400 w-4 text-center"></i> Tiktok Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Google Marketing"><i class="fa-brands fa-google text-gray-400 w-4 text-center"></i> Google Marketing</a></li>
                                         </ul>
                                     </div>
                                 </li>
@@ -95,11 +98,11 @@
                                     </div>
                                     <div class="absolute top-0 left-full w-60 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform translate-x-2 group-hover/sub:translate-x-0 ml-1">
                                         <ul class="py-2">
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tư duy thiết kế"><i class="fa-solid fa-lightbulb text-gray-400 w-4 text-center"></i> Tư duy thiết kế</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Thiết kế 2D"><i class="fa-solid fa-vector-square text-gray-400 w-4 text-center"></i> Thiết kế 2D</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Thiết kế 3D"><i class="fa-solid fa-cube text-gray-400 w-4 text-center"></i> Thiết kế 3D</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="UI/UX Design"><i class="fa-solid fa-mobile-screen text-gray-400 w-4 text-center"></i> UI/UX Design</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Quay dựng Video"><i class="fa-solid fa-video text-gray-400 w-4 text-center"></i> Quay dựng Video</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tư duy thiết kế"><i class="fa-solid fa-lightbulb text-gray-400 w-4 text-center"></i> Tư duy thiết kế</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Thiết kế 2D"><i class="fa-solid fa-vector-square text-gray-400 w-4 text-center"></i> Thiết kế 2D</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Thiết kế 3D"><i class="fa-solid fa-cube text-gray-400 w-4 text-center"></i> Thiết kế 3D</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="UI/UX Design"><i class="fa-solid fa-mobile-screen text-gray-400 w-4 text-center"></i> UI/UX Design</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Quay dựng Video"><i class="fa-solid fa-video text-gray-400 w-4 text-center"></i> Quay dựng Video</a></li>
                                         </ul>
                                     </div>
                                 </li>
@@ -112,9 +115,9 @@
                                     </div>
                                     <div class="absolute top-0 left-full w-60 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform translate-x-2 group-hover/sub:translate-x-0 ml-1">
                                         <ul class="py-2">
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Marketing"><i class="fa-solid fa-play text-gray-400 w-4 text-center"></i> AI Marketing</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Video - Thiết Kế"><i class="fa-solid fa-film text-gray-400 w-4 text-center"></i> AI Video - Thiết Kế</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Khác"><i class="fa-solid fa-robot text-gray-400 w-4 text-center"></i> AI Khác</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Marketing"><i class="fa-solid fa-play text-gray-400 w-4 text-center"></i> AI Marketing</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Video - Thiết Kế"><i class="fa-solid fa-film text-gray-400 w-4 text-center"></i> AI Video - Thiết Kế</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="AI Khác"><i class="fa-solid fa-robot text-gray-400 w-4 text-center"></i> AI Khác</a></li>
                                         </ul>
                                     </div>
                                 </li>
@@ -127,36 +130,48 @@
                                     </div>
                                     <div class="absolute top-0 left-full w-60 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform translate-x-2 group-hover/sub:translate-x-0 ml-1">
                                         <ul class="py-2">
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tư duy kinh doanh"><i class="fa-solid fa-suitcase text-gray-400 w-4 text-center"></i> Tư duy kinh doanh</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Kinh doanh TMĐT"><i class="fa-solid fa-cart-shopping text-gray-400 w-4 text-center"></i> Kinh doanh TMĐT</a></li>
-                                            <li><a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Bán hàng - Chốt sale"><i class="fa-solid fa-tags text-gray-400 w-4 text-center"></i> Bán hàng - Chốt sale</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tư duy kinh doanh"><i class="fa-solid fa-suitcase text-gray-400 w-4 text-center"></i> Tư duy kinh doanh</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Kinh doanh TMĐT"><i class="fa-solid fa-cart-shopping text-gray-400 w-4 text-center"></i> Kinh doanh TMĐT</a></li>
+                                            <li><a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-2 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Bán hàng - Chốt sale"><i class="fa-solid fa-tags text-gray-400 w-4 text-center"></i> Bán hàng - Chốt sale</a></li>
                                         </ul>
                                     </div>
                                 </li>
 
                                 <!-- 6. Ti chnh -->
                                 <li>
-                                    <a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tài chính - Đầu tư">
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tài chính - Đầu tư">
                                         <i class="fa-solid fa-chart-simple w-5 text-gray-400 text-center"></i> Tài chính - Đầu tư
                                     </a>
                                 </li>
 
                                 <!-- 7. Tin h?c -->
                                 <li>
-                                    <a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tin học văn phòng">
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Tin học văn phòng">
                                         <i class="fa-solid fa-desktop w-5 text-gray-400 text-center"></i> Tin học văn phòng
                                     </a>
                                 </li>
 
                                 <!-- 8. Pht tri?n c nhn -->
                                 <li>
-                                    <a href="#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Phát triển cá nhân">
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Phát triển cá nhân">
                                         <i class="fa-solid fa-user w-5 text-gray-400 text-center"></i> Phát triển cá nhân
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Ngoại ngữ">
+                                        <i class="fa-solid fa-language w-5 text-gray-400 text-center"></i> Ngoại ngữ
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/#courses" class="filter-btn flex items-center gap-3 px-4 py-3 hover:bg-blue-50 hover:text-blue-600 transition" data-category="Lập trình - CNTT">
+                                        <i class="fa-solid fa-code w-5 text-gray-400 text-center"></i> Lập trình - CNTT
                                     </a>
                                 </li>
                             </ul>
                         </div>
                     </div>
+
+                </div>
 
                 <!-- Central Search Bar (Expanded) -->
                 <div class="flex-1 max-w-2xl hidden lg:block mx-4">
@@ -184,7 +199,7 @@
                     <div class="h-6 w-px bg-gray-200 hidden xl:block"></div>
 
                     <!-- Cart -->
-                    <a href="thanh-toan.html" id="cartBtn" class="relative p-2 text-gray-700 hover:text-blue-600 transition flex items-center gap-2 group cursor-pointer">
+                    <a href="thanh-toan.html" id="cartBtn" aria-label="Giỏ hàng" class="relative p-2 text-gray-700 hover:text-blue-600 transition flex items-center gap-2 group cursor-pointer">
                         <div class="relative">
                             <i class="fa-solid fa-cart-shopping text-2xl group-hover:scale-110 transition-transform"></i>
                             <span id="cartCount" class="cart-badge absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm ring-2 ring-white transform group-hover:scale-110 transition">0</span>
@@ -192,7 +207,7 @@
                     </a>
 
                     <!-- CTA Button -->
-                    <a href="https://zalo.me/0925760173" target="_blank" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold rounded-full shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5">
+                    <a href="https://zalo.me/0925760173" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold rounded-full shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-crown text-amber-200"></i>
                         <span class="hidden md:inline">Combo VIP</span>
                     </a>
@@ -217,8 +232,8 @@
             <div id="mobileMenuContent" class="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col">
                 <!-- Header -->
                 <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
-                    <img src="images/logo.png" alt="HihoEdu Logo" class="h-8 object-contain">
-                    <button id="closeMenuBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-red-100 hover:text-red-600 transition">
+                    <img src="images/logo-ngang.webp" alt="HihoEdu" width="480" height="134" class="h-8 w-auto object-contain">
+                    <button id="closeMenuBtn" aria-label="Đóng menu" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-red-100 hover:text-red-600 transition">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
@@ -228,49 +243,51 @@
                     <div class="px-4 pb-4 border-b border-gray-100 mb-4 space-y-1">
                         <a href="/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-bold hover:bg-blue-50 hover:text-blue-600 transition"><i class="fa-solid fa-house w-5 text-center"></i> Trang chủ</a>
                         <a href="gioi-thieu.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-bold hover:bg-blue-50 hover:text-blue-600 transition"><i class="fa-solid fa-circle-info w-5 text-center"></i> Giới thiệu</a>
-                        <a href="https://zalo.me/0925760173" target="_blank" class="flex items-center gap-3 px-4 py-3 rounded-xl text-orange-600 font-bold bg-orange-50 hover:bg-orange-100 transition"><i class="fa-solid fa-crown w-5 text-center"></i> Combo VIP 900 Khóa</a>
+                        <a href="https://zalo.me/0925760173" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl text-orange-600 font-bold bg-orange-50 hover:bg-orange-100 transition"><i class="fa-solid fa-crown w-5 text-center"></i> Combo VIP 900 Khóa</a>
                     </div>
                     
                     <!-- Categories -->
                     <div class="px-4">
                         <h3 class="text-xs font-extrabold text-gray-400 uppercase tracking-widest mb-3 px-4">Danh mục khóa học</h3>
                                                 <ul id="mobileCategoryList" class="space-y-1">
-                            <li><a href="#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-medium" data-category="all">Tất cả khóa học</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-medium" data-category="all">Tất cả khóa học</a></li>
                             
                             <!-- Marketing -->
                             <li class="font-bold text-gray-800 px-4 py-2 mt-2 bg-gray-50 rounded-lg">Marketing</li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Marketing">AI Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Content Marketing">Content Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Digital Marketing">Digital Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Brand Marketing">Brand Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Facebook Marketing">Facebook Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tiktok Marketing">Tiktok Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Google Marketing">Google Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Marketing">AI Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Content Marketing">Content Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Digital Marketing">Digital Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Brand Marketing">Brand Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Facebook Marketing">Facebook Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tiktok Marketing">Tiktok Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Google Marketing">Google Marketing</a></li>
 
                             <!-- Thiết kế -->
                             <li class="font-bold text-gray-800 px-4 py-2 mt-2 bg-gray-50 rounded-lg">Thiết kế - Video</li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tư duy thiết kế">Tư duy thiết kế</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Thiết kế 2D">Thiết kế 2D</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Thiết kế 3D">Thiết kế 3D</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="UI/UX Design">UI/UX Design</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Quay dựng Video">Quay dựng Video</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tư duy thiết kế">Tư duy thiết kế</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Thiết kế 2D">Thiết kế 2D</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Thiết kế 3D">Thiết kế 3D</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="UI/UX Design">UI/UX Design</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Quay dựng Video">Quay dựng Video</a></li>
 
                             <!-- AI -->
                             <li class="font-bold text-gray-800 px-4 py-2 mt-2 bg-gray-50 rounded-lg">Trí tuệ nhân tạo</li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Marketing">AI Marketing</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Video - Thiết Kế">AI Video - Thiết Kế</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Khác">AI Khác</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Marketing">AI Marketing</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Video - Thiết Kế">AI Video - Thiết Kế</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="AI Khác">AI Khác</a></li>
 
                             <!-- Kinh doanh -->
                             <li class="font-bold text-gray-800 px-4 py-2 mt-2 bg-gray-50 rounded-lg">Kinh doanh</li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tư duy kinh doanh">Tư duy kinh doanh</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Kinh doanh TMĐT">Kinh doanh TMĐT</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Bán hàng - Chốt sale">Bán hàng - Chốt sale</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Tư duy kinh doanh">Tư duy kinh doanh</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Kinh doanh TMĐT">Kinh doanh TMĐT</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2 rounded-xl hover:bg-blue-50 text-gray-600 pl-8" data-category="Bán hàng - Chốt sale">Bán hàng - Chốt sale</a></li>
 
                             <!-- Others -->
-                            <li><a href="#courses" class="filter-btn block px-4 py-2.5 mt-2 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Tài chính - Đầu tư">Tài chính - Đầu tư</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Tin học văn phòng">Tin học văn phòng</a></li>
-                            <li><a href="#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Phát triển cá nhân">Phát triển cá nhân</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 mt-2 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Tài chính - Đầu tư">Tài chính - Đầu tư</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Tin học văn phòng">Tin học văn phòng</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Phát triển cá nhân">Phát triển cá nhân</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Ngoại ngữ">Ngoại ngữ</a></li>
+                            <li><a href="/#courses" class="filter-btn block px-4 py-2.5 rounded-xl hover:bg-gray-100 text-gray-700 font-bold" data-category="Lập trình - CNTT">Lập trình - CNTT</a></li>
                         </ul>
                     </div>
                 </div>
@@ -412,7 +429,7 @@
                             <div class="flex items-start gap-3 mb-8">
                                 <input type="checkbox" id="terms" required class="mt-1 w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
                                 <label for="terms" class="text-gray-600 cursor-pointer select-none">
-                                    Tôi đã đọc và đồng ý với <a href="#" class="hover:underline">terms and conditions</a> của website <span class="text-red-500">*</span>
+                                    Tôi đã đọc và đồng ý với <a href="gioi-thieu.html#thanh-toan-hoan-tien" target="_blank" rel="noopener" class="text-blue-600 hover:underline">chính sách thanh toán &amp; hoàn tiền</a> của HihoEdu <span class="text-red-500">*</span>
                                 </label>
                             </div>
                             
@@ -429,13 +446,14 @@
                                     <i class="fa-solid fa-headset text-blue-600"></i> Hỗ trợ thanh toán Zalo
                                 </div>
                                 <div class="text-[11px] text-gray-600 mt-0.5">Cần hỗ trợ chuyển khoản hay kích hoạt gấp?</div>
-                                <a href="https://zalo.me/0925760173" target="_blank" data-zalo-qr="true" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 mt-1">
+                                <a href="https://zalo.me/0925760173" target="_blank" rel="noopener" data-zalo-qr="true" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 mt-1">
                                     Nhắn Zalo hỗ trợ ngay <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                 </a>
                             </div>
                         </div>
 
                     </div>
+                </div>
                 </div>
             </form>
         </div>
@@ -449,7 +467,7 @@
     </footer>
 
     <!-- Cart JS (for getCart functionality) -->
-    <script src="js/cart.js"></script>
+    <script src="js/cart.js?v=20261230"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const cart = getCart();
@@ -559,7 +577,7 @@
             });
         });
     </script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261230"></script>
 <script src="js/tracker.js?v=1" defer></script>
     <script src="js/zalo-widget.js"></script>
 </body>

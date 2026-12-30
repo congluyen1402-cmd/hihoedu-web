@@ -128,7 +128,7 @@ Mở file code cũ của bạn (thường là `Mã.gs` hoặc `Code.gs` đang ch
 2. Mở Dashboard quản trị **https://hihoedu.com/admin/** (hoặc local [admin/index.html](file:///c:/Users/tktu2/OneDrive/Desktop/Oneedu/admin/index.html)):
    - **Đăng nhập quản trị viên**:
      - Tên đăng nhập ban đầu: `admin`
-     - Mật khẩu ban đầu: `HihoEdu@2026`
+     - Mật khẩu ban đầu: *(không ghi ở đây vì file này công khai trên website)*
      *(Bạn có thể đổi tên đăng nhập và mật khẩu bất cứ lúc nào trong mục Cài đặt ➜ Đổi mật khẩu).*
    - Sau khi vào bảng điều khiển, bấm **Cài đặt kết nối**.
    - Dán URL Web App và mã **`ADMIN_KEY`** vào.
