@@ -636,4 +636,22 @@
     <url>
         <loc>https://hihoedu.com/chi-tiet.html?id=183</loc>
     </url>
+    <url>
+        <loc>https://hihoedu.com/lo-trinh-hoc-ai/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://hihoedu.com/blog/ai-viet-content-ban-hang/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://hihoedu.com/blog/khoa-hoc-ai-cho-nguoi-di-lam/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
